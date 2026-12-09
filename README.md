@@ -34,6 +34,19 @@ ArchiveQuickLook adds native QuickLook support for compressed archive files on m
 
 > **Note**: You may need to grant the extension permission in System Settings > Privacy & Security > Extensions > Quick Look
 
+## Building from source (signed with your own Apple Development key)
+
+Requires Xcode. The project targets macOS 15.0+ and builds a universal (arm64 + x86_64) binary.
+
+```bash
+build_dmg/build_signed.sh            # build, sign and verify -> build_dmg/build/ArchiveQuickLook.app
+build_dmg/build_signed.sh --install  # also install to /Applications and register the Quick Look extension
+```
+
+Signing uses automatic signing with the `DEVELOPMENT_TEAM` set in the project; override it with
+`DEVELOPMENT_TEAM=XXXXXXXXXX build_dmg/build_signed.sh`. If you change the team, also change
+`PRODUCT_BUNDLE_IDENTIFIER` to an ID your team can register.
+
 ## Technical Details
 
 The extension uses:
@@ -44,7 +57,7 @@ The extension uses:
 
 ## Requirements
 
-- macOS (compatible with systems supporting QuickLook extensions)
+- macOS 15.0 (Sequoia) or later
 - No external dependencies required
 
 ## License
